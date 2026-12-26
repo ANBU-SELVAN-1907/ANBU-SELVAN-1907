@@ -10,6 +10,22 @@
 
 I'm **Anbu**, an AI and Data Science student in Chennai. I build voice assistants on **Raspberry Pi** and connect **IoT** sensors over **Bluetooth Low Energy (BLE)**. One of my favorite challenges is fitting an AI conversation on a tiny OLED.
 
+<p align="center">
+  <a href="https://github.com/ANBU-SELVAN-1907?tab=repositories"><img src="https://raw.githubusercontent.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/profile-stats/stats.svg" width="100%" alt="Anbu’s pixel portrait, contributions, current and best streaks, public repositories, stars, followers and top languages" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/actions/workflows/profile.yml"><img src="https://raw.githubusercontent.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/profile-stats/snake.svg" width="100%" alt="An animated pixel snake follows my last 365 days of GitHub contributions. View the latest refresh." /></a>
+</p>
+
+<details>
+<summary><strong>How the stats work</strong> · Scheduled every six hours</summary>
+
+The snake follows my public GitHub contribution calendar. Each colored square marks an active day. Contributions and both streaks cover the last 365 days. A streak counts consecutive days with contributions, and today stays open until the day ends.
+
+Language shares use GitHub’s byte counts for my public repositories, excluding forks and this profile. Stars exclude forks. [Check the latest refresh](https://github.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/actions/workflows/profile.yml) · [View the generator](https://github.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/blob/main/activity.mjs)
+
+</details>
+
 ## Selected projects
 
 <p align="center">
@@ -121,4 +137,3 @@ That would need 132 pixels. The last character would run four pixels off the edg
 <br />
 
 <a href="https://github.com/ANBU-SELVAN-1907?tab=repositories"><img src="./metro.svg" width="100%" alt="Browse all my GitHub projects" /></a>
-
