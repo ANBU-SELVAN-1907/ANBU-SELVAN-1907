@@ -2,10 +2,10 @@ name: Profile graphics
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 0,6,12,18 * * *'
+    - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: [activity.mjs, portrait.png, .github/workflows/profile.yml]
+    paths: [activity.mjs, .github/workflows/profile.yml]
 
 permissions:
   contents: write
@@ -23,12 +23,17 @@ jobs:
         run: |
           node activity.mjs --test
           node activity.mjs
-      - name: Publish only the two graphics
+      - name: Update new repository links and publish graphics
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --quiet -- README.md; then
+            git add -- README.md
+            git commit -m 'Refresh newest public repository links' -- README.md
+            git push origin HEAD:refs/heads/main
+          fi
           export GIT_INDEX_FILE="$RUNNER_TEMP/graphics.index"
           git add -- stats.svg snake.svg
           tree=$(git write-tree)
