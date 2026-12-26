@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://anbu-portfolio-seven.vercel.app"><img src="./chennai.svg" width="100%" alt="Anbu Selvan T · AI and Embedded Systems · Chennai, India. Open my portfolio." /></a>
+  <a href="https://anbu-portfolio-seven.vercel.app"><img src="./chennai.svg" width="100%" alt="Anbu Selvan T · AI and Embedded Systems · Chennai, India. My portrait appears on the monitor. Open my portfolio." /></a>
 </p>
 
 <p align="center">
@@ -23,6 +23,19 @@ I'm **Anbu**, an AI and Data Science student in Chennai. I build voice assistant
 The snake follows my public GitHub contribution calendar. Each colored square marks an active day. Contributions and both streaks cover the last 365 days. A streak counts consecutive days with contributions, and today stays open until the day ends.
 
 Language shares use GitHub’s byte counts for my public repositories, excluding forks and this profile. Stars exclude forks. [Check the latest refresh](https://github.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/actions/workflows/profile.yml) · [View the generator](https://github.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/blob/main/activity.mjs)
+
+</details>
+
+## Technical skills
+
+<img src="./skills.svg" width="100%" alt="Programming in Python, SQL, Java, C, C++ and JavaScript. Machine learning and AI agents with PyTorch, TensorFlow, scikit-learn, LangChain, LangGraph and RAG. Embedded systems with Raspberry Pi, ESP32, STM32, nRF52832 BLE and Linux. Speech recognition, text to speech, GGUF and TinyML. FastAPI, Flask, REST, Docker, Git, GitHub, CI/CD and Postman. AWS, Google Cloud, SAP Business Data Cloud, Joule and Power BI." />
+
+<details>
+<summary><strong>How I use these skills</strong> · Three engineering problems</summary>
+
+- **Can a voice assistant work without Wi-Fi?** For **MILO**, I ran speech recognition, a local language model and speech synthesis on a Raspberry Pi 4B with 4 GB of RAM. The whole conversation stays on the device.
+- **Can an agent map a codebase without cloning it?** For **ADA**, I used Python, LangChain and LangGraph to read files through the GitHub API and turn dependencies into architecture diagrams.
+- **Can sensor data help predict air quality?** I combined local readings from STM32, ESP32 and Raspberry Pi hardware with Windy forecasts to evaluate prediction models.
 
 </details>
 
