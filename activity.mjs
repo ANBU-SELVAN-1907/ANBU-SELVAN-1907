@@ -53,10 +53,10 @@ async function collect(){
   const repos=[]
   for(let page=1;;page++){
     const batch=await request(api+'/users/'+login+'/repos?type=owner&per_page=100&page='+page)
-    repos.push(...batch.filter(r=>!r.private))
+    repos.push(...batch.filter(r=>r.private===false && r.visibility==='public'))
     if(batch.length<100) break
   }
-  const languages={}
+  const languages=Object.create(null)
   for (const repo of repos) {
     if(repo.fork || !repo.language || repo.name===login) continue
     languages[repo.name]=await request(api+'/repos/'+login+'/'+encodeURIComponent(repo.name)+'/languages')
@@ -105,22 +105,51 @@ function svg(title,h,style,body){
     '<defs><linearGradient id="night" x2="1" y2=".35"><stop stop-color="#10102b"/><stop offset=".7" stop-color="#201b41"/><stop offset="1" stop-color="#30204a"/></linearGradient></defs>'+
     rect(0,0,960,h,'url(#night)')+body+'</svg>\n'
 }
+// Keep hand-written projects and other profile content outside the markers.
+const begin = '<!-- newest-public:start -->'
+const end = '<!-- newest-public:end -->'
+function repositoryList(repos){
+  const recent = repos.filter(r=>r.private===false && r.visibility==='public' && !r.fork &&
+      r.name.toLowerCase()!==login.toLowerCase() && /^[a-zA-Z0-9_.-]+$/.test(r.name))
+    .sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at) || b.id-a.id)
+    .slice(0,3)
+  return recent.map(r=>{
+    const name=r.name.length>49?r.name.slice(0,46)+'…':r.name
+    const url='https://github.com/'+login+'/'+encodeURIComponent(r.name)
+    const language=r.language?' · '+xml(r.language):''
+    return '- [`'+name+'`]('+url+') · '+fmt(r.created_at)+language
+  }).join('\n') || '[Browse all public repositories](https://github.com/'+login+'?tab=repositories)'
+}
+function withLatest(md,repos){
+  const eol=md.includes('\r\n')?'\r\n':'\n'
+  const a=md.indexOf(begin),b=md.indexOf(end)
+  assert(a>=0 && b>a && a===md.lastIndexOf(begin) && b===md.lastIndexOf(end),'Check newest-public markers')
+  return md.slice(0,a+begin.length)+eol+eol+repositoryList(repos).replaceAll('\n',eol)+eol+eol+md.slice(b)
+}
+
+// Twelve consecutive seven-day buckets, ending on the last calendar date.
+function weekly(year){
+  const last=year.slice(-84)
+  return Array.from({length:12},(_,i)=>sum(last.slice(i*7,i*7+7).map(d=>d.count)))
+}
 function stats(m) {
-  const png=readFileSync('portrait.png').toString('base64')
-  let style='', body='<image x="32" y="32" width="224" height="224" xlink:href="data:image/png;base64,'+png+'"/>'
-  // The portrait is the static fallback. A diagonal mosaic dissolves once on load.
-  const tiles=Array(30).fill('')
-  for(let y=0;y<16;y++) for(let x=0;x<16;x++){
-    const wave=Math.floor((x+y)*.78)+((x*17+y*31+x*y)%7)
-    tiles[wave]+=rect(32+14*x,32+14*y,14,14,['#241d49','#3b285c','#1c173a','#50325d'][(x*3+y*y+wave)%4])
-  }
-  style+='@keyframes reveal{0%,25%{opacity:1}40%{opacity:.85}100%{opacity:0}}'
-  tiles.forEach((tile,i)=>{
-    style+='.r'+i+'{animation:reveal .34s steps(3) '+(i*38)+'ms both}'
-    body+=group(tile,'opacity="0" class="r'+i+'"')
+  const weeks=weekly(m.year), peak=Math.max(1,...weeks)
+  const style='@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}.bar{transform-box:fill-box;transform-origin:bottom;animation:rise .65s steps(10) both}'
+  let body=rect(29,29,228,228,'#0d1028')
+  body+=text(45,60,'LAST 12 WEEKS',17,mint,mono)
+  body+=text(45,101,sum(weeks),35,ivory)+text(45,123,'contributions',18,muted,'',500)
+  for(let j=0;j<4;j++)body+=rect(45,143+23*j,196,1,'#302958')
+  weeks.forEach((value,i)=>{
+    const x=46+16.5*i
+    const n=value?Math.max(1,Math.round(13*value/peak)):0
+    let column=rect(x,218,13,3,'#484169')
+    for(let j=0;j<n;j++)column+=rect(x,215-j*6,13,5,j>10?ivory:j>7?orange:j>3?pink:'#9789ff')
+    if(value)column+=rect(x,215-(n-1)*6,13,5,mint)
+    body+=group(column,'class="bar" style="animation-delay:'+i*50+'ms"')
   })
+  body+=text(45,243,fmt(m.year.at(-84).date).slice(0,-5),14,muted)+text(241,243,fmt(m.date).slice(0,-5),14,mint,right)
   for(let x of [26,258])for(let y of [26,258]){
-    let c=x===y?mint:orange
+    const c=x===y?mint:orange
     body+=rect(x===26?x:x-16,y,20,4,c)+rect(x,y===26?y:y-16,4,20,c)
   }
   body+=text(292,53,'GITHUB ACTIVITY',23,mint,mono)+text(928,53,fmt(m.date).toUpperCase(),18,muted,right+' '+mono)
@@ -216,7 +245,19 @@ if (process.argv.includes('--test')) {
   for (const [xs,current,best] of [[[1,2,0],2,2],[[1,0,0],0,1],[[1,0,3],1,1],[[0],0,0],[[1,2,3],3,3]]) {
     assert.deepEqual(streak(xs.map(count=>({count}))),{current,best})
   }
-  console.log('Streak checks passed')
+  const sample=(name,n)=>({name,created_at:'2026-01-0'+n+'T00:00:00Z',private:false,visibility:'public',id:n})
+  const examples=[sample('old',1),sample('two',2),sample('three',3),sample('newest',4),
+    {...sample('forked',5),fork:true},{...sample('hidden',6),private:true},sample(login,7)]
+  const template='Welcome\n'+begin+'\n'+end+'\nMy projects'
+  const md=withLatest(template,examples)
+  assert.deepEqual([...md.matchAll(/\[`([^`]+)`\]/g)].map(m=>m[1]),['newest','three','two'])
+  assert.equal(withLatest(md,examples),md)
+  assert(md.startsWith('Welcome\n') && md.endsWith('\nMy projects'))
+  const updated=withLatest(md,examples.concat(sample('new-release',8)))
+  assert(updated.includes('new-release') && !updated.includes('`two`'))
+  assert.throws(()=>withLatest('Missing markers',examples))
+  assert.deepEqual(weekly(Array(100).fill({count:1})),Array(12).fill(7))
+  console.log('Streak, date buckets, public repository filtering, creation and README checks passed')
 } else {
   const local=process.argv[2]
   const data=local?{profile:json(local+'/profile-public.json'),repos:json(local+'/public-repos.json'),
@@ -225,6 +266,9 @@ if (process.argv.includes('--test')) {
   if(!local) assert(Math.abs(Date.parse(result.date)-Date.now())<2*dayMs,'Stale calendar')
   const {year,...summary}=result
   console.log(JSON.stringify(summary))
+  const md=readFileSync('README.md','utf8')
+  const next=withLatest(md,data.repos)
+  if(md!==next) writeFileSync('README.md',next)
   writeFileSync('stats.svg',stats(result))
   writeFileSync('snake.svg',snake(result))
 }

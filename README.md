@@ -11,20 +11,32 @@
 I'm **Anbu**, an AI and Data Science student in Chennai. I build voice assistants on **Raspberry Pi** and connect **IoT** sensors over **Bluetooth Low Energy (BLE)**. One of my favorite challenges is fitting an AI conversation on a tiny OLED.
 
 <p align="center">
-  <a href="https://github.com/ANBU-SELVAN-1907?tab=repositories"><img src="https://raw.githubusercontent.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/profile-stats/stats.svg" width="100%" alt="Anbu’s pixel portrait, contributions, current and best streaks, public repositories, stars, followers and top languages" /></a>
+  <a href="https://github.com/ANBU-SELVAN-1907?tab=repositories"><img src="https://raw.githubusercontent.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/profile-stats/stats.svg?layout=weekly" width="100%" alt="Weekly contributions, annual activity, current and best streaks, public repositories, stars, followers and top languages" /></a>
 </p>
 <p align="center">
   <a href="https://github.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/actions/workflows/profile.yml"><img src="https://raw.githubusercontent.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/profile-stats/snake.svg" width="100%" alt="An animated pixel snake follows my last 365 days of GitHub contributions. View the latest refresh." /></a>
 </p>
 
 <details>
-<summary><strong>How the stats work</strong> · Scheduled every six hours</summary>
+<summary><strong>How the stats work</strong> · Scheduled hourly</summary>
 
-The snake follows my public GitHub contribution calendar. Each colored square marks an active day. Contributions and both streaks cover the last 365 days. A streak counts consecutive days with contributions, and today stays open until the day ends.
+The weekly chart shows the last 12 weeks in seven-day blocks. The snake follows my public GitHub contribution calendar. Each colored square marks an active day. Contributions and both streaks cover the last 365 days. A streak counts consecutive days with contributions, and today stays open until the day ends.
 
 Language shares use GitHub’s byte counts for my public repositories, excluding forks and this profile. Stars exclude forks. [Check the latest refresh](https://github.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/actions/workflows/profile.yml) · [View the generator](https://github.com/ANBU-SELVAN-1907/ANBU-SELVAN-1907/blob/main/activity.mjs)
 
 </details>
+
+## Newest repositories
+
+<!-- newest-public:start -->
+
+- [`ISAIHUB-Downloads`](https://github.com/ANBU-SELVAN-1907/ISAIHUB-Downloads) · 5 Nov 2026
+- [`RASCALS-IBM-DATATHON`](https://github.com/ANBU-SELVAN-1907/RASCALS-IBM-DATATHON) · 17 Oct 2026 · Jupyter Notebook
+- [`raspberry-4b-4gb-voice-assistant-live-v1-`](https://github.com/ANBU-SELVAN-1907/raspberry-4b-4gb-voice-assistant-live-v1-) · 12 Oct 2026 · Python
+
+<!-- newest-public:end -->
+
+[All public repositories ↗](https://github.com/ANBU-SELVAN-1907?tab=repositories) · Sorted by creation date, excluding forks and this profile.
 
 ## Technical skills
 
