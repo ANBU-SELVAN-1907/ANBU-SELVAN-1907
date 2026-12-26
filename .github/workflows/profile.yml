@@ -1,0 +1,46 @@
+name: Profile graphics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0,6,12,18 * * *'
+  push:
+    branches: [main]
+    paths: [activity.mjs, portrait.png, .github/workflows/profile.yml]
+
+permissions:
+  contents: write
+concurrency: profile-graphics
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Generate public GitHub stats and snake
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node activity.mjs --test
+          node activity.mjs
+      - name: Publish only the two graphics
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/graphics.index"
+          git add -- stats.svg snake.svg
+          tree=$(git write-tree)
+          ref=refs/heads/profile-stats
+          parents=()
+          if git ls-remote --exit-code --heads origin "$ref"; then
+            git fetch --depth=1 origin "$ref"
+            if [[ "$tree" == "$(git rev-parse 'FETCH_HEAD^{tree}')" ]]; then
+              echo 'Graphics are current'
+              exit 0
+            fi
+            parents=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m 'Refresh profile graphics')
+          git push origin "$commit:$ref"
